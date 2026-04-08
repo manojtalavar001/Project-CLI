@@ -15,18 +15,20 @@ class JsonRepository:
         self.save_path = Path(save_path)
         self.save_path.mkdir(exist_ok=True)
 
-    def save_game(self, filename: str, hero: Any, quests: dict[str, Quest]) -> None:
+    def save_game(self, filename: str, hero: Any, quests: dict[str, Quest], battle_history: list[str] = None) -> None:
         """Save game state to JSON file."""
         game_state = {
-            "hero": self._serialize_hero(hero),
+            "hero": self._serialize_hero(hero) if hero else None,
             "quests": self._serialize_quests(quests),
+            "battle_history": battle_history or [],
+            "world_initialized": True,  # Assume if saving, world is initialized
         }
 
         file_path = self.save_path / f"{filename}.json"
         with open(file_path, "w") as f:
             json.dump(game_state, f, indent=2)
 
-    def load_game(self, filename: str) -> tuple[Any, dict[str, Quest]]:
+    def load_game(self, filename: str) -> tuple[Any, dict[str, Quest], list[str], bool]:
         """Load game state from JSON file."""
         file_path = self.save_path / f"{filename}.json"
 
@@ -36,10 +38,12 @@ class JsonRepository:
         with open(file_path, "r") as f:
             game_state = json.load(f)
 
-        hero = self._deserialize_hero(game_state["hero"])
+        hero = self._deserialize_hero(game_state["hero"]) if game_state.get("hero") else None
         quests = self._deserialize_quests(game_state["quests"])
+        battle_history = game_state.get("battle_history", [])
+        world_initialized = game_state.get("world_initialized", False)
 
-        return hero, quests
+        return hero, quests, battle_history, world_initialized
 
     @staticmethod
     def _serialize_hero(hero: Any) -> dict[str, Any]:
@@ -96,6 +100,7 @@ class JsonRepository:
                 "reward_items": quest.reward_items,
                 "current_step": quest.current_step,
                 "status": quest.status.value,
+                "enemy_type": quest.enemy_type,
             }
         return serialized
 
@@ -113,6 +118,7 @@ class JsonRepository:
                 reward_items=quest_data["reward_items"],
                 current_step=quest_data["current_step"],
                 status=QuestStatus(quest_data["status"]),
+                enemy_type=quest_data.get("enemy_type"),
             )
             quests[quest_id] = quest
         return quests

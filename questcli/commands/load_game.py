@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-from questcli.commands.init_world import get_engine
+from questcli.commands.init_world import get_engine, save_current_game
 from questcli.persistence.json_repository import JsonRepository
 
 
@@ -29,16 +29,22 @@ def handle(args: argparse.Namespace) -> None:
         latest_save = sorted(saves)[-1]
         try:
             repo = JsonRepository("saves")
-            hero, quests = repo.load_game(latest_save.stem)
+            hero, quests, battle_history, world_initialized = repo.load_game(latest_save.stem)
 
             engine = get_engine()
-            engine.set_hero(hero)
+            if hero:
+                engine.set_hero(hero)
             for quest_id, quest in quests.items():
                 engine.add_quest(quest)
+            engine.battle_history = battle_history
+            engine.world_initialized = world_initialized
 
             print(f"\n✓ Game loaded: {latest_save.stem}")
-            print(f"  Character: {hero.name} ({hero.get_class_name().upper()})")
-            print(f"  HP: {hero.health}/{hero.max_health}")
+            print(f"  Character: {hero.name} ({hero.get_class_name().upper()})" if hero else "  No character")
+            if hero:
+                print(f"  HP: {hero.health}/{hero.max_health}")
             print(f"  Quests: {len(quests)}\n")
+            
+            save_current_game()
         except Exception as e:
             print(f"✗ Error loading game: {e}")

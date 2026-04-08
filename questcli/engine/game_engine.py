@@ -14,6 +14,7 @@ class GameEngine:
         self.quests: dict[str, Quest] = {}
         self.current_quest_runner: Optional[QuestRunner] = None
         self.world_initialized = False
+        self.battle_history: list[str] = []
 
     def initialize_world(self, world_config) -> None:
         """Initialize the game world from config."""
@@ -50,7 +51,15 @@ class GameEngine:
         if not self.current_quest_runner:
             raise RuntimeError("No active quest. Start a quest first.")
 
-        return self.current_quest_runner.take_action(action)
+        result = self.current_quest_runner.take_action(action)
+        
+        # Record battle actions
+        if action in ["attack", "fight"] and result.success:
+            enemy = self.current_quest_runner.current_enemy
+            if enemy:
+                self.battle_history.append(f"Battle vs {enemy.name}: {result.message}")
+        
+        return result
 
     def get_active_quest_status(self) -> str:
         """Get status of active quest."""
@@ -66,3 +75,7 @@ class GameEngine:
     def is_world_initialized(self) -> bool:
         """Check if world is initialized."""
         return self.world_initialized
+
+    def get_battle_history(self) -> list[str]:
+        """Get battle history."""
+        return self.battle_history

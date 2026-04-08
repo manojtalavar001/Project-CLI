@@ -16,6 +16,7 @@ class Quest:
     reward_items: list[str] = field(default_factory=list)
     current_step: int = 0
     status: QuestStatus = QuestStatus.NOT_STARTED
+    enemy_type: Optional[str] = None
 
     def start(self) -> None:
         """Start the quest."""

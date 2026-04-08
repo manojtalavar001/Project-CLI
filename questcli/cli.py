@@ -106,8 +106,8 @@ Examples:
     take_action_parser.add_argument(
         "--action",
         required=True,
-        choices=["attack", "defend", "heal", "explore"],
-        help="Action to take (attack, defend, heal, explore)"
+        choices=["attack", "defend", "heal", "explore", "fight"],
+        help="Action to take (attack/fight, defend, heal, explore)"
     )
     take_action_parser.set_defaults(func=take_action.handle)
 

@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "name": "Arin",
+    "hero_class": "knight",
+    "health": 120,
+    "max_health": 120,
+    "attack": 20,
+    "defense": 8,
+    "experience": 0,
+    "gold": 0,
+    "inventory": [
+      "potion"
+    ]
+  },
+  "quests": {
+    "forest_cleanup": {
+      "quest_id": "forest_cleanup",
+      "name": "Forest Cleanup",
+      "description": "Clear the forest of hostile goblins and collect supplies.",
+      "steps": [
+        "Enter the forest",
+        "Encounter a goblin",
+        "Defeat the goblin",
+        "Collect herb from the forest",
+        "Return safely"
+      ],
+      "reward_gold": 50,
+      "reward_items": [
+        "herb",
+        "potion"
+      ],
+      "current_step": 0,
+      "status": "in_progress",
+      "enemy_type": "goblin"
+    },
+    "giant_hunt": {
+      "quest_id": "giant_hunt",
+      "name": "Giant Hunt",
+      "description": "Locate and defeat the giant terrorizing the village.",
+      "steps": [
+        "Scout the mountains",
+        "Find the giant's lair",
+        "Battle the giant",
+        "Collect treasure",
+        "Return to village"
+      ],
+      "reward_gold": 100,
+      "reward_items": [
+        "treasure",
+        "potion"
+      ],
+      "current_step": 0,
+      "status": "not_started",
+      "enemy_type": "giant"
+    },
+    "dragon_slayer": {
+      "quest_id": "dragon_slayer",
+      "name": "Dragon Slayer",
+      "description": "The most dangerous quest - slay the dragon and save the kingdom!",
+      "steps": [
+        "Journey to the dragon's peak",
+        "Face the mighty dragon",
+        "Defeat the dragon",
+        "Claim the dragon's hoard",
+        "Return as a hero"
+      ],
+      "reward_gold": 500,
+      "reward_items": [
+        "treasure",
+        "treasure",
+        "potion"
+      ],
+      "current_step": 0,
+      "status": "not_started",
+      "enemy_type": "dragon"
+    }
+  },
+  "battle_history": [
+    "Battle vs Goblin: Arin attacks Goblin for 19 damage!"
+  ],
+  "world_initialized": true
+}

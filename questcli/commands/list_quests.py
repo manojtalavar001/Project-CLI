@@ -1,11 +1,13 @@
 """List available quests."""
 
 import argparse
-from questcli.commands.init_world import get_engine
+from questcli.commands.init_world import get_engine, load_current_game
 
 
 def handle(args: argparse.Namespace) -> None:
     """Handle list-quests command."""
+    load_current_game()
+    
     engine = get_engine()
 
     if not engine.is_world_initialized():

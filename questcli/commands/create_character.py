@@ -2,11 +2,13 @@
 
 import argparse
 from questcli.factories.hero_factory import HeroFactory
-from questcli.commands.init_world import get_engine
+from questcli.commands.init_world import get_engine, load_current_game, save_current_game
 
 
 def handle(args: argparse.Namespace) -> None:
     """Handle create-character command."""
+    load_current_game()
+    
     name = args.name
     hero_class = args.hero_class
 
@@ -21,5 +23,7 @@ def handle(args: argparse.Namespace) -> None:
         print(f"  Health: {hero.health}")
         print(f"  Attack: {hero.attack}")
         print(f"  Defense: {hero.defense}")
+        
+        save_current_game()
     except ValueError as e:
         print(f"✗ Error: {e}")
