@@ -1,0 +1,79 @@
+world_name: "The Adventurer's World"
+
+heroes:
+  knight:
+    base_health: 120
+    base_attack: 20
+    base_defense: 8
+  wizard:
+    base_health: 80
+    base_attack: 25
+    base_defense: 3
+  musketeer:
+    base_health: 100
+    base_attack: 22
+    base_defense: 5
+
+enemies:
+  goblin:
+    health: 40
+    attack: 8
+    defense: 2
+  giant:
+    health: 100
+    attack: 18
+    defense: 5
+  dragon:
+    health: 150
+    attack: 25
+    defense: 8
+
+quests:
+  - quest_id: forest_cleanup
+    name: "Forest Cleanup"
+    description: "Clear the forest of hostile goblins and collect supplies."
+    steps:
+      - "Enter the forest"
+      - "Encounter a goblin"
+      - "Defeat the goblin"
+      - "Collect herb from the forest"
+      - "Return safely"
+    enemy: "goblin"
+    reward:
+      gold: 50
+      items:
+        - herb
+        - potion
+
+  - quest_id: giant_hunt
+    name: "Giant Hunt"
+    description: "Locate and defeat the giant terrorizing the village."
+    steps:
+      - "Scout the mountains"
+      - "Find the giant's lair"
+      - "Battle the giant"
+      - "Collect treasure"
+      - "Return to village"
+    enemy: "giant"
+    reward:
+      gold: 100
+      items:
+        - treasure
+        - potion
+
+  - quest_id: dragon_slayer
+    name: "Dragon Slayer"
+    description: "The most dangerous quest - slay the dragon and save the kingdom!"
+    steps:
+      - "Journey to the dragon's peak"
+      - "Face the mighty dragon"
+      - "Defeat the dragon"
+      - "Claim the dragon's hoard"
+      - "Return as a hero"
+    enemy: "dragon"
+    reward:
+      gold: 500
+      items:
+        - treasure
+        - treasure
+        - potion

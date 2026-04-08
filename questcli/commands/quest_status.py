@@ -1,0 +1,16 @@
+"""Display current quest status."""
+
+import argparse
+from questcli.commands.init_world import get_engine
+
+
+def handle(args: argparse.Namespace) -> None:
+    """Handle quest-status command."""
+    engine = get_engine()
+
+    if not engine.current_quest_runner:
+        print("✗ No active quest.")
+        return
+
+    status = engine.get_active_quest_status()
+    print(f"\n{status}\n")
